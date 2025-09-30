@@ -1,0 +1,30 @@
+spring:
+  application:
+    name: API_gateway_service
+
+  cloud:
+    gateway:
+      routes:
+        - id: StudentService
+          uri: lb://StudentService
+          predicates:
+            - Path=/api/students/**
+
+        - id: TeacherService
+          uri: lb://TeacherService
+          predicates:
+            - Path=/api/teachers/**
+
+server:
+  port: 3312
+
+eureka:
+  instance:
+    hostname: localhost
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+    register-with-eureka: true
+    fetch-registry: true
+
+
